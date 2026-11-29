@@ -1,8 +1,6 @@
 # FIFO Tabanlı Çift Yönlü Konsol Sohbet Uygulaması
 
 **Ders:** İşletim Sistemleri – Ödev
-**Öğrenci No:** 241213053
-**Ad Soyad:** ________
 
 İki terminal (iki proses) arasında, POSIX FIFO'lar (named pipe) üzerinden çift yönlü
 mesajlaşan bir Linux konsol uygulamasıdır. Uygulama C11 ile yazılmıştır ve POSIX
