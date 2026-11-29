@@ -1,0 +1,40 @@
+# İki rolü (A ve B) iki ayrı konteynerde çalıştırır; FIFO'lar ortak
+# 'fifo' volume'ü üzerinden (/fifo) paylaşılır.
+#
+#   docker compose up -d --build
+#   docker attach sohbet_a      (bir terminalde)
+#   docker attach sohbet_b      (diğer terminalde)
+services:
+  a:
+    build: .
+    image: sohbet:latest
+    container_name: sohbet_a
+    command: ["./sohbet", "A"]
+    environment:
+      - SOHBET_FIFO_DIR=/fifo
+    volumes:
+      - fifo:/fifo
+    stdin_open: true
+    tty: true
+    init: true
+    restart: "no"
+
+  b:
+    # Aynı imaj: ikinci kez build edilmez (a servisi imajı üretir).
+    image: sohbet:latest
+    pull_policy: never
+    container_name: sohbet_b
+    command: ["./sohbet", "B"]
+    environment:
+      - SOHBET_FIFO_DIR=/fifo
+    volumes:
+      - fifo:/fifo
+    stdin_open: true
+    tty: true
+    init: true
+    restart: "no"
+    depends_on:
+      - a
+
+volumes:
+  fifo:

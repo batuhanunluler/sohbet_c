@@ -1,0 +1,7 @@
+sohbet
+*.o
+*.zip
+.zip_gecici
+tests
+*.out
+.git
